@@ -7,6 +7,7 @@ unordered_map<string,int>labelVocab;
 unordered_map<string,int>vocabulary;
 unordered_map<string,bool>mapped;
 unordered_map<string,bool>mappedex;
+vector<vector<double>>embeddingTable;
 int maxl=0;
 vector<vector<int>>bigTable;
 void createClassLabels(){
@@ -24,7 +25,7 @@ if(!f.is_open()){
   cout << "Error loading the data" << endl;
   return;
 }
-cout << "Data loaded , now creating the embeddings......."<< endl;
+//cout << "Data loaded , now creating the embeddings......."<< endl;
 string line="";
 int counter=2;
 int x=0;
@@ -99,7 +100,7 @@ string remaining= currline.substr(0,i);
    }
      row.push_back(vocabulary[textids[k]]);
    }
-     cout << "Max padding length" << maxl << endl;
+     //cout << "Max padding length" << maxl << endl;
      while(row.size()<maxl){
          row.push_back(0);
       }
@@ -108,13 +109,25 @@ string remaining= currline.substr(0,i);
          continue;
       }
      row.push_back(labelVocab[label]);
-     for(int l=0;l<row.size();l++){
-         cout << row[l] << " ";
-      }
      bigTable.push_back(row);    
      i++;
  }
  return;
+}
+void createEmbeddingTable(int dimensions){
+for(auto&it:vocabulary){
+string tokenex=it.first;
+int ID=it.second;
+vector<double>embedd;
+std::random_device rd;
+std::mt19937 gen(rd());
+std::uniform_real_distribution<double>range(-1,1);
+for(int i=0;i<dimensions;i++){
+  embedd.push_back(range(gen));
+}
+embeddingTable.push_back(embedd);
+}
+return;
 }
 };
 int main(){
@@ -126,16 +139,17 @@ e1.createClassLabels();
 e1.createEmbeddings("./tensebots_intent_500.csv");
 unordered_map<string,int>mapex=e1.vocabulary;
 e1.createbigTable("./tensebots_intent_500.csv");
-vector<vector<int>>bigTablex=e1.bigTable;  
+vector<vector<int>>bigTablex=e1.bigTable;
+e1.createEmbeddingTable(16);  
 int paddinglength=e1.maxl;
-cout << "This is the padding len" << paddinglength << endl;
- cout << "Size of the big table" <<  bigTablex.size() << endl;
-    //for(int i=0;i<bigTablex.size();i++){
-         //for(int j=0;j<bigTablex[i].size();j++){
-             //cout << bigTablex[i][j] <<" ";
-       //}
-      //cout << endl;
-   //}
+vector<vector<double>>embeddex=e1.embeddingTable;
+for(int i=0;i<bigTablex.size();i++){
+    for(int j=0;j<bigTablex[i].size();j++){
+       cout << bigTablex[i][j] << " ";
+     }
+    cout << endl;
+  }
 return 0;
 }
+
 
