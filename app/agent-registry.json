@@ -1,0 +1,24 @@
+{
+"atlas":{
+ "agent-id":"1",
+ "role":"CI/CD",
+ "nature":"curios"
+},
+"zeus":{ 
+ "agent-id":"2",
+ "role":"Infra-Sec",     
+ "nature":"curios"
+},
+
+"exodeus":{ 
+ "agent-id":"3",
+ "role":"Cloud-Sec",
+ "nature":"curios"
+},
+"mythex":{    
+ "agent-id":"4",
+ "role":"VersionOps",
+ "nature":"curios"
+}
+
+}
