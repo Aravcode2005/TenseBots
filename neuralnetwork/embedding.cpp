@@ -10,6 +10,7 @@ unordered_map<string,bool>mappedex;
 vector<vector<double>>embeddingTable;
 int maxl=0;
 vector<vector<int>>bigTable;
+vector<vector<vector<int>>>embeddinglookup;
 void createClassLabels(){
 vector<string>labels={"CI_CD","IAM_SECURITY","OTHER","MONITORING","NETWORK_SECURITY","VULNERABILITY"};
 int n=labels.size();
@@ -100,7 +101,7 @@ string remaining= currline.substr(0,i);
    }
      row.push_back(vocabulary[textids[k]]);
    }
-     //cout << "Max padding length" << maxl << endl;
+   
      while(row.size()<maxl){
          row.push_back(0);
       }
@@ -115,9 +116,8 @@ string remaining= currline.substr(0,i);
  return;
 }
 void createEmbeddingTable(int dimensions){
-for(auto&it:vocabulary){
-string tokenex=it.first;
-int ID=it.second;
+embeddingTable.assign(1,vector<double>(dimensions,0.0));
+for(int ID=1;ID<vocabulary.size()+2;ID++){
 vector<double>embedd;
 std::random_device rd;
 std::mt19937 gen(rd());
@@ -126,29 +126,43 @@ for(int i=0;i<dimensions;i++){
   embedd.push_back(range(gen));
 }
 embeddingTable.push_back(embedd);
-}
+ }
 return;
-}
+  } 
 };
+
+void embedding_lookup(){
+int n=bigTable.size();
+int i=0;
+while(i<n){
+int j=0;
+vector<vector<int>>lookup_matrix;
+while(j<bigTable[i].size() && bigTable[i][j]!=0){
+  int lookup_token = bigTable[i][j];
+  lookup_matrix.push_back(embeddingTable[lookup_token]);
+  j++;
+}
+   embeddinglookup.push_back(lookup_matrix);
+   i++;
+}
 int main(){
 ios_base::sync_with_stdio(0);
 cin.tie(0);
 cout.tie(0);
+
+
 Embeddings e1;
 e1.createClassLabels();
 e1.createEmbeddings("./tensebots_intent_500.csv");
 unordered_map<string,int>mapex=e1.vocabulary;
 e1.createbigTable("./tensebots_intent_500.csv");
 vector<vector<int>>bigTablex=e1.bigTable;
-e1.createEmbeddingTable(16);  
+e1.createEmbeddingTable(2);  
 int paddinglength=e1.maxl;
 vector<vector<double>>embeddex=e1.embeddingTable;
-for(int i=0;i<bigTablex.size();i++){
-    for(int j=0;j<bigTablex[i].size();j++){
-       cout << bigTablex[i][j] << " ";
-     }
-    cout << endl;
-  }
+e1.embedding_lookup();
+vector<vector<vector<int>>>ori_lookup_nn=e1.embeddinglookup;
+cout << endl;
 return 0;
 }
 

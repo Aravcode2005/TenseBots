@@ -1,0 +1,1 @@
+{z_t=sigma(Wzxt + Uzht-1 + b_z)}
