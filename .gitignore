@@ -17,8 +17,6 @@ bin-release/
 # should NOT be excluded as they contain compiler settings and other important
 # information for Eclipse / Flash Builder.
 
-neuralnetwork/eigen/
-neuralnetwork/x
-neuralnetwork/a.out
-neuralnetwork/train
+neuralnetwork/third_party/eigen/
+neuralnetwork/build/
 tensebots-recovery/

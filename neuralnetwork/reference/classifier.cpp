@@ -1,6 +1,6 @@
 // classifier.cpp — output layer, training loop, and main.   *** YOUR FILE ***
 //
-// Build & run:   make && ./tensebots ../app/tensebots_intent_500.csv
+// Build & run:   make && ./tensebots ../data/tensebots_intent_500.csv
 //
 // Fill in every TODO. Each one is a few lines. Helpers you can use (see nn.h):
 //   matvec, matTvec, addOuter, sgdStep, softmax, crossEntropy, softmaxCrossEntropyGrad
@@ -44,7 +44,7 @@ void Linear::step(float lr, float clip) {
 using namespace tb;
 
 int main(int argc, char** argv) {
-    const std::string path = argc > 1 ? argv[1] : "../app/tensebots_intent_500.csv";
+    const std::string path = argc > 1 ? argv[1] : "../data/tensebots_intent_500.csv";
     const int kEmbed = 32, kHidden = 64, kEpochs = 30;
     const float kLr = 0.05f, kClip = 5.f;
 

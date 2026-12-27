@@ -434,6 +434,55 @@ void BPTT(const vector<Eigen::VectorXd>& DH, int offset)
         }
     }
 }
+void updateWeights(double step)
+{
+    for(int i=0;i<Wr.rows();i++){
+        for(int j=0;j<Wr.cols();j++){
+            Wr(i,j)-=step*dWr(i,j);
+        }
+    }
+
+    for(int i=0;i<Ur.rows();i++){
+        for(int j=0;j<Ur.cols();j++){
+            Ur(i,j)-=step*dUr(i,j);
+        }
+    }
+
+    for(int i=0;i<br.size();i++){
+        br(i)-=step*dbr(i);
+    }
+    for(int i=0;i<Wz.rows();i++){
+        for(int j=0;j<Wz.cols();j++){
+            Wz(i,j)-=step*dWz(i,j);
+        }
+    }
+
+    for(int i=0;i<Uz.rows();i++){
+        for(int j=0;j<Uz.cols();j++){
+            Uz(i,j)-=step*dUz(i,j);
+        }
+    }
+
+    for(int i=0;i<bz.size();i++){
+        bz(i)-=step*dbz(i);
+    }
+    for(int i=0;i<Wh.rows();i++){
+        for(int j=0;j<Wh.cols();j++){
+            Wh(i,j)-=step*dWh(i,j);
+        }
+    }
+
+    for(int i=0;i<Uh.rows();i++){
+        for(int j=0;j<Uh.cols();j++){
+            Uh(i,j)-=step*dUh(i,j);
+        }
+    }
+
+    for(int i=0;i<bh.size();i++){
+        bh(i)-=step*dbh(i);
+    }
+
+}
 
 };
 /*
@@ -757,45 +806,28 @@ return pow(s,0.5);
 int main() {
     ios_base::sync_with_stdio(false);
     cin.tie(nullptr);
-
-    // 1. Dataset and embeddings
     Embeddings e1;
-
     e1.createClassLabels();
-    e1.createEmbeddings("./tensebots_intent_500.csv");
-    e1.createbigTable("./tensebots_intent_500.csv");
-
+    e1.createEmbeddings("./data/tensebots_intent_500.csv");
+    e1.createbigTable("./data/tensebots_intent_500.csv");
     auto& bigTablex = e1.bigTable;
-
     if (bigTablex.empty()) {
         cerr << "No valid examples loaded.\n";
         return 1;
     }
-
     e1.createEmbeddingTable(16);
     e1.embedding_lookup();
-
     auto& ori_lookup_nn = e1.embeddinglookup;
-
-    // 2. Model initialization
     BIGRU fwd(32, 16);
     BIGRU bwd(32, 16);
     Denselayer D(6, 64);
-
     Softmax S;
     CEL C1;
     BACK_PROP fx(static_cast<int>(bigTablex.size()), D.classes);
-
     fx.createOHE(bigTablex);
-
-    // 3. Training configuration
-    constexpr int epochs = 100;
+    constexpr int epochs = 5000;
     constexpr double learning_rate = 0.1;
-
-    // 4. Training loop
     for (int epoch = 0; epoch <= epochs; ++epoch) {
-
-        // BiGRU forward propagation
         auto fwdGRU = fwd.forward_pass(ori_lookup_nn);
         auto bwdGRU = bwd.backward_pass(ori_lookup_nn);
 
@@ -806,7 +838,6 @@ int main() {
             BIGRUCELL[i] << fwdGRU[i], bwdGRU[i];
         }
 
-        // Dense layer, softmax and loss
         auto dense_logit = D.dense_layer(BIGRUCELL);
         auto compressed = S.softmax(dense_logit);
 
@@ -816,8 +847,6 @@ int main() {
             cerr << "Nonfinite loss at epoch " << epoch << '\n';
             return 1;
         }
-
-        // Training metrics
         if (epoch % 10 == 0 || epoch == 1 || epoch == epochs) {
             int correct = 0;
 
@@ -838,18 +867,16 @@ int main() {
 
         if (epoch == epochs)
             break;
-
-        // 5. Dense backpropagation
         fx.DEEZ(compressed, bigTablex);
         fx.dw(BIGRUCELL);
         fx.db();
         fx.dH(D.W);
 
-        // 6. Backpropagation through time
+      
         fwd.BPTT(fx.DH, 0);
         bwd.BPTT(fx.DH, 32);
 
-        // 7. Gradient clipping
+
         GRADIENT_CLIPPING G;
 
         G.clip0(fx.DW, fx.DB);
@@ -868,15 +895,21 @@ int main() {
 
         double gradex = G.clip2();
 
-        if (epoch % 10 == 0)
+        if (epoch % 10 == 0){
             cout << "Gradient norm: " << gradex << '\n';
-
-        // 8. Dense parameter updates
-        D.W -= learning_rate * fx.DW;
-        D.b -= learning_rate * fx.DB;
-
-        // 9. GRU parameter updates
-        // TODO: Implement after verifying gradient clipping.
+        }
+        double scale;
+        if(gradex<=1){
+           scale=1;
+        }
+        else
+        {
+        scale=1/gradex;
+        }
+        D.W -= (learning_rate*scale) * fx.DW;
+        D.b -= (learning_rate*scale) * fx.DB;
+        fwd.updateWeights(learning_rate*scale);
+        bwd.updateWeights(learning_rate*scale);
     }
 
     return 0;

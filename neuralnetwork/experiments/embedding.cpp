@@ -1,5 +1,5 @@
 #include <bits/stdc++.h>
-#include "tokenizer.h"
+#include "../src/tokenizer.h"
 using namespace std;
 class Embeddings{
 public:
@@ -153,9 +153,9 @@ cout.tie(0);
 
 Embeddings e1;
 e1.createClassLabels();
-e1.createEmbeddings("./tensebots_intent_500.csv");
+e1.createEmbeddings("./data/tensebots_intent_500.csv");
 unordered_map<string,int>mapex=e1.vocabulary;
-e1.createbigTable("./tensebots_intent_500.csv");
+e1.createbigTable("./data/tensebots_intent_500.csv");
 vector<vector<int>>bigTablex=e1.bigTable;
 e1.createEmbeddingTable(2);  
 int paddinglength=e1.maxl;
