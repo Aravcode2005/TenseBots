@@ -1,0 +1,9 @@
+### TenseBots — Autonomous AI Workforce
+
+**TenseBots** is an AI research and engineering platform focused on building autonomous, specialized AI employees that work together as intelligent teams.
+
+Unlike traditional AI assistants that rely on continuous human instructions, TenseBots aims to create AI employees capable of independently executing responsibilities, monitoring systems, collaborating with other agents, and learning from real-world experiences.
+
+Initially focused on **DevSecOps**, TenseBots explores **weight-space programming**—enabling AI employees to improve their underlying model weights through validated feedback, experience, and knowledge transfer rather than relying solely on prompts or external memory.
+
+**Our vision:** To build AI employees that don't just execute tasks, but progressively develop expertise, collaborate, and improve over time.

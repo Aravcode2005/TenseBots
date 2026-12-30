@@ -1,0 +1,11 @@
+Incoming Task(Sources)
+Human · Scheduler · Another AI employee
+
+1. Input Parser
+Validate input and extract structured fields
+
+2. Deterministic Scoring Engine
+Evaluate task requirements against agent capabilities
+
+3. Rule-Based Router
+Select eligible employee or escalate
