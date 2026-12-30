@@ -1,0 +1,16 @@
+flowchart TD
+    A[User Request] --> B[Python API]
+    B --> C[Python–C++ Bridge]
+    C --> D[C++ Intent Classification Pipeline]
+    D --> E[Tokenizer]
+    E --> F[Embedding Lookup]
+    F --> G[BiGRU]
+    G --> H[Dense + Softmax]
+    H --> I[Intent + Confidence]
+    I --> C
+    C --> J[Python Decision Engine]
+    J --> K{Routing Decision}
+    K --> L[Orion · Monitoring]
+    K --> M[CI/CD Agent]
+    K --> N[Security Agent]
+    K --> O[Fallback]
