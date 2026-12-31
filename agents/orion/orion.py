@@ -1,20 +1,19 @@
 import asyncio
 import httpx
-import json
-from pypdf import PdfReader
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
 class CustomError(Exception):
     pass
 def createResult(question,answer):
     return f"{question}:{answer}"
 async def Orion(content:str)->str:
   try:
-   with open("Orion.txt","r",encoding="utf-8") as file:
+   with open(HERE / "Orion.txt","r",encoding="utf-8") as file:
       rolesandres=file.read()
-   #info=PdfReader("../TenseBots.pdf")
-   with open("TenseBots.txt" ,"r",encoding="utf-8") as intent:
+   with open(HERE / "TenseBots.txt","r",encoding="utf-8") as intent:
       inference=intent.read()
-  #for page in info.pages:
-  #inference+= (page.extract_text())
    modelInfo={
           "model": "qwen3:1.7b" ,
           "messages":[
@@ -55,7 +54,7 @@ async def query():
      question=input("What would you like to ask?")
      answer= await Orion(question)
      print(answer)
-     with open("orionMetrics2.txt","a",encoding="utf-8") as metrics:
+     with open(HERE / "logs/orionMetrics2.txt","a",encoding="utf-8") as metrics:
        metrics.write(createResult(question,answer))
        metrics.write("\n")
        metrics.write("#" * 50)

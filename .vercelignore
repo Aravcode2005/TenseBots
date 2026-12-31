@@ -1,0 +1,8 @@
+neuralnetwork/third_party
+neuralnetwork/build
+neuralnetwork/src/.tensevenv
+.venv
+tensebots-recovery
+web/node_modules
+web/dist
+.git

@@ -20,3 +20,13 @@ bin-release/
 neuralnetwork/third_party/eigen/
 neuralnetwork/build/
 tensebots-recovery/
+
+# Build output and local environments
+__pycache__/
+*.so
+.venv/
+.tensevenv/
+node_modules/
+web/dist/
+.vercel/
+neuralnetwork/models/trained.bin

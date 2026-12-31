@@ -1,0 +1,28 @@
+{
+  "name": "tensebots-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "data": "node scripts/data.mjs",
+    "dev": "npm run data && vite",
+    "build": "npm run data && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node scripts/parity.mjs",
+    "diagram": "node scripts/diagram.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^6.0.2",
+    "@fontsource/commit-mono": "^6.0.2",
+    "motion": "^15.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

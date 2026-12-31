@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TenseBots: AI engineers, built from the weights up</title>
+    <meta name="description" content="TenseBots is building AI engineers for DevSecOps, starting with a neural network written by hand in C++. Run it in your browser." />
+    <meta name="theme-color" content="#f4f7fb" />
+    <meta property="og:title" content="What if your next engineering hire was a binary file?" />
+    <meta property="og:description" content="TenseBots is building AI engineers for DevSecOps, starting with a neural network written by hand in C++. Run it in your browser." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tensebots.vercel.app/" />
+    <meta property="og:image" content="https://tensebots.vercel.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/model.bin" as="fetch" crossorigin />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>TenseBots runs its neural network in your browser, so this page needs JavaScript.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
