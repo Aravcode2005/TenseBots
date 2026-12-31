@@ -30,3 +30,4 @@ node_modules/
 web/dist/
 .vercel/
 neuralnetwork/models/trained.bin
+.env*
